@@ -94,9 +94,26 @@ public class basicMathsForDSA {
         }
     }
 
+    static int GCD(int a, int b) {
+        try {
+            // Greatest Common Devisor (GCD) of a, b using Euclidean algo
+            // GCD(a, b) = GCD(b, a%b)
+                while (b != 0) {
+                    int oldValueOfB = b;
+                    b = a % b;
+                    a = oldValueOfB;
+                }
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } finally {
+            return a;
+        }
+    }
+
     static void main(String[] args) {
         try (Scanner sc = new Scanner(System.in)) {
-            System.out.print("Enter a number: ");
+            System.out.print("Enter number: ");
             int n = sc.nextInt();
 
             printDigitOfANumber(n);
@@ -112,6 +129,13 @@ public class basicMathsForDSA {
             System.out.println("Given number is palindrome: " + palindromeNumber(n));
 
             System.out.println("Given number is a prime number: " + primeNumber(n));
+
+            // GCD of a and b
+            System.out.print("Enter a: ");
+            int a = sc.nextInt();
+            System.out.print("Enter b: ");
+            int b = sc.nextInt();
+            System.out.println("GCD(" + a + ", " + b + ") = " + GCD(a, b));
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
