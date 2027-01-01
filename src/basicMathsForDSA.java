@@ -111,6 +111,18 @@ public class basicMathsForDSA {
         }
     }
 
+    static int LCM(int a, int b) {
+        // Least Common Multiple (LCM) of a, b
+        // LCM x HCF = a * b => LCM = (a * b) / GCD
+        int lcm = 0;
+        try {
+            lcm = (a * b) / GCD(a, b);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } finally {
+            return lcm;
+        }
+    }
     static void main(String[] args) {
         try (Scanner sc = new Scanner(System.in)) {
             System.out.print("Enter number: ");
@@ -136,6 +148,9 @@ public class basicMathsForDSA {
             System.out.print("Enter b: ");
             int b = sc.nextInt();
             System.out.println("GCD(" + a + ", " + b + ") = " + GCD(a, b));
+
+            // LCM of a and b
+            System.out.println("LCM of " + a + " and " + b + " = " + LCM(a, b));
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
