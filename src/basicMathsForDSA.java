@@ -123,6 +123,20 @@ public class basicMathsForDSA {
             return lcm;
         }
     }
+
+    static int factorial(int n) {
+        int temp = 1;
+        try {
+            for (int i=1; i<=n; i++) {
+                    temp *= i;
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } finally {
+            return temp;
+        }
+    }
+
     static void main(String[] args) {
         try (Scanner sc = new Scanner(System.in)) {
             System.out.print("Enter number: ");
@@ -151,6 +165,11 @@ public class basicMathsForDSA {
 
             // LCM of a and b
             System.out.println("LCM of " + a + " and " + b + " = " + LCM(a, b));
+
+            System.out.print("Enter a number for finding the factorial: ");
+            int number = sc.nextInt();
+            // factorial of a number
+            System.out.println("Factorial of " + number + ": " + factorial(number));
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
