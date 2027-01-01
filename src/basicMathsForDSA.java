@@ -127,7 +127,7 @@ public class basicMathsForDSA {
     static int factorial(int n) {
         int temp = 1;
         try {
-            for (int i=1; i<=n; i++) {
+            for (int i = 1; i <= n; i++) {
                     temp *= i;
             }
         } catch (Exception e) {
@@ -137,6 +137,22 @@ public class basicMathsForDSA {
         }
     }
 
+    static boolean armstrongNumber(int n) {
+        int orignalNumber = n;
+        int sum = 0;
+        try {
+            int numberOfDigits = String.valueOf(n).length();
+            while (n > 0) {
+                int remainder = n % 10;
+                sum += (int) Math.pow(remainder, numberOfDigits);
+                n /= 10;
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } finally {
+            return orignalNumber == sum;
+        }
+    }
     static void main(String[] args) {
         try (Scanner sc = new Scanner(System.in)) {
             System.out.print("Enter number: ");
@@ -170,6 +186,10 @@ public class basicMathsForDSA {
             int number = sc.nextInt();
             // factorial of a number
             System.out.println("Factorial of " + number + ": " + factorial(number));
+
+            System.out.print("Enter a number to check weather a number is armstronngNumber: ");
+            int armStrongNumber = sc.nextInt();
+            System.out.println("Armstrong Number: " + armstrongNumber(armStrongNumber));
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
